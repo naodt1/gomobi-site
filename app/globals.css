@@ -3,67 +3,463 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+  body {
+    @apply bg-blue font-sans text-lg text-night antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: #ffc82e;
+    color: #04183a;
+  }
+  :focus-visible {
+    outline: 3px solid #ffc82e;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .bg-play :focus-visible,
+  .bg-sun :focus-visible {
+    outline-color: #04183a;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer components {
+  .gutter {
+    @apply mx-auto w-full max-w-page px-5 md:px-10;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  /* Studio and Harbor City speak in the wordmark's condensed caps. */
+  .shout {
+    @apply font-display font-black uppercase;
+    font-size: min(17.5vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
   }
+  .shout-2 {
+    @apply font-display font-black uppercase;
+    font-size: clamp(3.25rem, 7.4vw, 7rem);
+    line-height: 0.88;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  /* Savannah Survival speaks in its title's slab serif. */
+  .slab {
+    @apply font-slab font-bold;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-link {
+    @apply underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors duration-200;
+  }
+  .nav-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .text-link {
+    @apply underline decoration-2 underline-offset-4;
+  }
+  .mail-link {
+    @apply underline decoration-[0.06em] underline-offset-[0.12em];
+    overflow-wrap: anywhere;
+  }
+  .mail-link:hover {
+    text-decoration-color: transparent;
+  }
+  .news-link {
+    @apply block py-5 transition-colors duration-200 hover:text-play;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-2.5 text-lg font-bold transition duration-200;
+  }
+  .btn:active {
+    transform: translateY(2px);
+  }
+  .btn-play {
+    @apply bg-play text-night hover:bg-white;
+  }
+  .btn-quiet {
+    @apply bg-black/55 text-white hover:bg-black/80;
+  }
+  .btn-line {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .btn-line:hover {
+    box-shadow: inset 0 0 0 4px currentColor;
+  }
+
+  .tag {
+    @apply rounded-md bg-cream px-2 py-0.5 text-base font-bold leading-snug text-night;
+  }
+
+  .trailer-button {
+    @apply absolute inset-0 flex h-full w-full items-end justify-start p-5 md:p-7;
+  }
+  .trailer-button img {
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .trailer-button:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- Studio opening ---------- */
+.intro {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+}
+.worlds {
+  display: flex;
+  height: clamp(13rem, 40svh, 28rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.world {
+  position: relative;
+  flex: 0 0 60vw;
+  overflow: hidden;
+}
+.world:focus-visible {
+  outline-offset: -5px;
+}
+@media (min-width: 768px) {
+  .worlds {
+    overflow: hidden;
+  }
+  .world {
+    flex: 1 1 0;
+    transition: flex-grow 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .world:hover,
+  .world:focus-visible {
+    flex-grow: 2.2;
+  }
+}
+
+/* ---------- New releases ---------- */
+.releases {
+  container-type: inline-size;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+}
+.select {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.select-side {
+  position: relative;
+  display: flex;
+  min-height: 78svh;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #04183a;
+  color: #fff;
+}
+.select-video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+[data-side="savannah"] .select-video {
+  object-position: 62% 50%;
+}
+[data-side="harbor"] .select-video {
+  object-position: 48% 85%;
+}
+.select-side::after {
+  content: "";
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.5) 45%, transparent);
+  pointer-events: none;
+}
+.select-plate {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem 1.25rem;
+}
+.select-who {
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.9;
+  margin-bottom: 0.6rem;
+}
+[data-side="savannah"] .select-who {
+  @apply font-slab font-bold;
+  letter-spacing: -0.02em;
+}
+[data-side="harbor"] .select-who {
+  @apply font-display font-black uppercase;
+}
+@media (min-width: 768px) {
+  .shout {
+    /* The slogan breaks at its comma, one half to a line. */
+    font-size: min(9.3vw, 20svh, 8.7rem);
+  }
+  .select {
+    --edge: max(2.5rem, calc((100cqw - 88rem) / 2 + 2.5rem));
+    min-height: 26rem;
+    flex-direction: row;
+  }
+  .select-side {
+    min-height: 0;
+    flex: 1 1 0;
+    transition: flex-grow 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .select[data-active="savannah"] [data-side="savannah"],
+  .select[data-active="harbor"] [data-side="harbor"] {
+    flex-grow: 1.65;
+  }
+  .select-video {
+    transition: filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .select[data-active="savannah"] [data-side="harbor"] .select-video,
+  .select[data-active="harbor"] [data-side="savannah"] .select-video {
+    filter: saturate(0.45) brightness(0.7);
+  }
+  .select-plate {
+    padding: 2.5rem;
+    /* Keep the words still while the panel around them grows. */
+    width: 32rem;
+    max-width: 100%;
+  }
+  [data-side="savannah"] .select-plate {
+    width: calc(29.5rem + var(--edge));
+    padding-left: var(--edge);
+  }
+}
+
+/* ---------- A lion's life ---------- */
+.life {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  padding: 0.5rem 1.25rem 1.5rem;
+  scrollbar-color: #1e0a03 transparent;
+}
+@media (min-width: 768px) {
+  .life {
+    /* Percentages leave out the scrollbar, so the strip lines up with the text above. */
+    scroll-padding-inline: max(2.5rem, calc((100% - 88rem) / 2 + 2.5rem));
+    padding-inline: max(2.5rem, calc((100% - 88rem) / 2 + 2.5rem));
+  }
+}
+.life-moment {
+  flex: 0 0 min(88vw, 56rem);
+  scroll-snap-align: start;
+}
+
+/* ---------- The ascent ---------- */
+.ascent {
+  --height: 0;
+  height: 420vh;
+}
+.ascent-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.ascent-scene {
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0, (var(--height) - var(--i) + 0.7) * 2.5, 1);
+}
+.ascent-scene:first-child {
+  opacity: 1;
+}
+.ascent-scene img {
+  transform: translateY(calc((var(--height) - var(--i)) * 5%)) scale(1.14);
+}
+.ascent-scene::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgb(6 10 32 / 0.85), rgb(6 10 32 / 0.45) 50%, transparent);
+}
+.ascent-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  margin-inline: auto;
+  max-width: 88rem;
+  padding: 0 5rem 3.5rem 1.25rem;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 300ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ascent-scene[data-current="true"] .ascent-caption {
+  opacity: 1;
+  transform: none;
+}
+.ascent-place {
+  @apply block font-display font-black uppercase;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  line-height: 0.85;
+}
+.ascent-rail {
+  position: absolute;
+  right: 1.5rem;
+  top: 16%;
+  bottom: 12%;
+  width: 4px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.4);
+}
+.ascent-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffc82e;
+  transform: scaleY(calc(var(--height) / 3));
+  transform-origin: bottom;
+}
+@media (min-width: 768px) {
+  .ascent-caption {
+    padding: 0 9rem 4.5rem 2.5rem;
+  }
+  .ascent-rail {
+    right: 4rem;
+  }
+}
+
+/* ---------- Case studies ---------- */
+.case-savannah {
+  --title-font: var(--font-rokkitt);
+  background: #fbe3bd;
+  color: #1e0a03;
+}
+.case-harbor {
+  background: #0c1335;
+  color: #eef6ff;
+}
+.case-title {
+  font-size: clamp(3.75rem, 11vw, 10rem);
+  line-height: 0.86;
+}
+.case-savannah .case-title,
+.case-savannah .case-h2,
+.case-savannah .case-h3 {
+  @apply font-slab font-bold;
+  letter-spacing: -0.02em;
+}
+.case-harbor .case-title,
+.case-harbor .case-h2,
+.case-harbor .case-h3 {
+  @apply font-display font-black uppercase;
+}
+.case-h2 {
+  font-size: clamp(2.75rem, 5.4vw, 5rem);
+  line-height: 0.94;
+}
+.case-h3 {
+  font-size: 1.75rem;
+  line-height: 1.05;
+}
+.case-harbor .case-h3 {
+  font-size: clamp(1.6rem, 8.2vw, 2.1rem);
+}
+.case-copy {
+  @apply max-w-[64ch] space-y-5 text-xl leading-relaxed;
+}
+.case-rule {
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+.case-table {
+  @apply w-full text-left text-lg;
+}
+.case-table th,
+.case-table td {
+  @apply py-4 pr-6 align-top;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.case-table th[scope="row"] {
+  @apply whitespace-nowrap text-xl font-bold;
+}
+
+@media (max-width: 640px) {
+  .case-table tr {
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+  .case-table th,
+  .case-table td {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .case-table th[scope="row"] {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ascent {
+    height: auto;
+  }
+  .ascent-stage {
+    position: static;
+    height: auto;
+  }
+  .ascent-scene {
+    position: relative;
+    height: 80svh;
+    opacity: 1;
+  }
+  .ascent-scene img {
+    transform: none;
+  }
+  .ascent-caption {
+    opacity: 1;
+    transform: none;
+  }
+  .ascent-rail {
+    display: none;
+  }
+}
+
+/* ---------- Legal pages ---------- */
+.legal > * {
+  max-width: 70ch;
+}
+.legal h2 {
+  @apply mb-3 mt-12 text-2xl font-bold;
+}
+.legal p {
+  @apply mb-4 leading-relaxed;
+}
+.legal ul {
+  @apply mb-4 list-disc space-y-2 pl-6;
+}
+.legal a {
+  @apply font-semibold text-blue underline decoration-2 underline-offset-4;
 }
